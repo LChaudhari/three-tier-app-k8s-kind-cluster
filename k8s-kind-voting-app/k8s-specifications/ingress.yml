@@ -1,0 +1,30 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: voting-app-ingress
+  namespace: voting-app
+  labels:
+    app.kubernetes.io/name: voting-app-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+    nginx.ingress.kubernetes.io/ssl-redirect: "false"
+spec:
+  ingressClassName: nginx
+  rules:
+  - host: voting-app.com
+    http:
+      paths:
+      - pathType: Prefix
+        path: "/vote"
+        backend:
+          service:
+            name: vote
+            port: 
+              number: 5000
+      - pathType: Prefix
+        path: "/result"
+        backend:
+          service:
+            name: result
+            port:
+              number: 5001
